@@ -3,7 +3,7 @@ package org.operaton.skiplocktest.sqlserver;
 import org.operaton.skiplocktest.support.AbstractSkipLockTest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.testcontainers.containers.MSSQLServerContainer;
+import org.testcontainers.mssqlserver.MSSQLServerContainer;
 
 import java.sql.SQLException;
 
@@ -21,7 +21,7 @@ public class SQLServerSkipLockTest extends AbstractSkipLockTest {
 
     public void run() throws SQLException, InterruptedException {
         // Start SQL Server Docker container
-        try (MSSQLServerContainer<?> sqlserver = new MSSQLServerContainer<>("mcr.microsoft.com/mssql/server:2022-latest")
+        try (MSSQLServerContainer sqlserver = new MSSQLServerContainer("mcr.microsoft.com/mssql/server:2022-latest")
                 .acceptLicense()) {
 
             sqlserver.start();

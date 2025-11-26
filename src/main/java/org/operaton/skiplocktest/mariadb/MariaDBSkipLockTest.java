@@ -3,7 +3,7 @@ package org.operaton.skiplocktest.mariadb;
 import org.operaton.skiplocktest.support.AbstractSkipLockTest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.testcontainers.containers.MariaDBContainer;
+import org.testcontainers.mariadb.MariaDBContainer;
 
 import java.sql.SQLException;
 
@@ -21,7 +21,7 @@ public class MariaDBSkipLockTest extends AbstractSkipLockTest {
 
     public void run() throws SQLException, InterruptedException {
         // Start MariaDB Docker container with increased lock table size
-        try (MariaDBContainer<?> mariadb = new MariaDBContainer<>("mariadb:latest")
+        try (MariaDBContainer mariadb = new MariaDBContainer("mariadb:latest")
                 .withDatabaseName("testdb")
                 .withUsername("test")
                 .withPassword("test")

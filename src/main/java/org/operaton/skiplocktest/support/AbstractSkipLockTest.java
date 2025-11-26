@@ -5,15 +5,23 @@ import org.slf4j.LoggerFactory;
 import org.testcontainers.containers.JdbcDatabaseContainer;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
 public abstract class AbstractSkipLockTest {
     private static final Logger logger = LoggerFactory.getLogger(AbstractSkipLockTest.class);
 
+    protected Connection getJdbcConnectionFromJdbcContainer(JdbcDatabaseContainer<?> container) throws SQLException {
+        return DriverManager.getConnection(
+                container.getJdbcUrl(),
+                container.getUsername(),
+                container.getPassword());
+    }
+
     protected void createJobsTable(JdbcDatabaseContainer<?> container) throws SQLException {
         logger.info("Creating Jobs table...");
-        try (Connection connection = JdbcSupport.getJdbcConnectionFromJdbcContainer(container);
+        try (Connection connection = getJdbcConnectionFromJdbcContainer(container);
              Statement statement = connection.createStatement()) {
 
             String createTableSQL = getCreateTableSQL();
@@ -24,7 +32,7 @@ public abstract class AbstractSkipLockTest {
 
     protected void insertJobs(JdbcDatabaseContainer<?> container, int jobCount) throws SQLException {
         logger.info("Inserting {} job entries...", jobCount);
-        try (Connection connection = JdbcSupport.getJdbcConnectionFromJdbcContainer(container)) {
+        try (Connection connection = getJdbcConnectionFromJdbcContainer(container)) {
             connection.setAutoCommit(false);
 
             String insertSQL = "INSERT INTO Jobs (CREATION_TIME, STATUS) VALUES (CURRENT_TIMESTAMP, 'OPEN')";

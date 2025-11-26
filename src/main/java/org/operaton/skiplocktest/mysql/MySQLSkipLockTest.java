@@ -3,7 +3,7 @@ package org.operaton.skiplocktest.mysql;
 import org.operaton.skiplocktest.support.AbstractSkipLockTest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.testcontainers.containers.MySQLContainer;
+import org.testcontainers.mysql.MySQLContainer;
 
 import java.sql.SQLException;
 
@@ -21,7 +21,7 @@ public class MySQLSkipLockTest extends AbstractSkipLockTest {
 
     public void run() throws SQLException, InterruptedException {
         // Start MySQL Docker container
-        try (MySQLContainer<?> mysql = new MySQLContainer<>("mysql:latest")
+        try (MySQLContainer mysql = new MySQLContainer("mysql:latest")
                 .withDatabaseName("testdb")
                 .withUsername("test")
                 .withPassword("test")) {

@@ -3,7 +3,7 @@ package org.operaton.skiplocktest.postgres;
 import org.operaton.skiplocktest.support.AbstractSkipLockTest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.sql.SQLException;
 
@@ -21,7 +21,7 @@ public class PostgresSkipLockTest extends AbstractSkipLockTest {
 
     public void run() throws SQLException, InterruptedException {
         // Start PostgreSQL Docker container
-        try (PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:latest")
+        try (PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:latest")
                 .withDatabaseName("testdb")
                 .withUsername("test")
                 .withPassword("test")) {

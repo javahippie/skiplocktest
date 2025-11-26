@@ -3,7 +3,7 @@ package org.operaton.skiplocktest.db2;
 import org.operaton.skiplocktest.support.AbstractSkipLockTest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.testcontainers.containers.Db2Container;
+import org.testcontainers.db2.Db2Container;
 
 import java.sql.SQLException;
 
